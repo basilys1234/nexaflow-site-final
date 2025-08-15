@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexaFlow – Αυτοματισμοί για Κλινικές & Ιατρεία</title>
+  <meta name="description" content="NexaFlow: Έξυπνος ψηφιακός βοηθός για κλινικές & ιατρεία. Αυτοματοποιεί επικοινωνία, εξοικονομεί χρόνο προσωπικού και αυξάνει τα ραντεβού.">
+  <meta name="theme-color" content="#0b1020">
+  <style>
+    :root{
+      --bg:#0b1020;         /* σκούρο ναυτικό */
+      --fg:#e6eefc;         /* ανοιχτό για κείμενα */
+      --muted:#9bb0cc;
+      --brand:#0d6efd;      /* μπλε NexaFlow */
+      --brand-2:#2a7dff;
+      --card:#11182a;
+      --border:#1b2338;
+      --ok:#0dc268;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      color:var(--fg);
+      background:
+        radial-gradient(90rem 60rem at 120% -10%, rgba(13,110,253,.25), transparent 50%),
+        radial-gradient(70rem 50rem at -10% -30%, rgba(13,110,253,.12), transparent 55%),
+        var(--bg);
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{opacity:.9}
+    .container{max-width:1200px; margin:0 auto; padding:0 20px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: saturate(180%) blur(10px);
+      background: rgba(11,16,32,.65);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-wrap{
+      display:flex; align-items:center; justify-content:space-between;
+      height:68px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .logo svg{height:28px}
+    .logo .word{font-weight:800; letter-spacing:.3px; font-size:22px; color:#0d223d}
+    .logo .flow{font-weight:800; letter-spacing:.3px; font-size:22px; color:var(--brand)}
+    .nav ul{display:flex; gap:22px; list-style:none; padding:0; margin:0}
+    .nav a.link{color:var(--fg); opacity:.85}
+    .btn{
+      display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#fff; border:1px solid rgba(255,255,255,.06);
+      box-shadow: 0 8px 24px rgba(13,110,253,.25);
+    }
+
+    /* HERO */
+    .hero{padding:56px 0 36px}
+    .hero-wrap{display:grid; grid-template-columns:1.25fr .9fr; gap:48px; align-items:center}
+    h1{font-size:46px; line-height:1.12; margin:8px 0 14px}
+    .lead{font-size:18px; color:var(--muted); max-width:700px}
+    .cta-row{display:flex; gap:12px; margin-top:18px}
+    .btn-ghost{
+      padding:10px 16px; border-radius:10px; font-weight:700; color:#fff;
+      border:1px solid var(--border); background:rgba(255,255,255,.03)
+    }
+    .mock{
+      border:1px solid var(--border); border-radius:16px; background:var(--card);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35); overflow:hidden;
+      aspect-ratio: 4 / 3; display:grid; place-items:center;
+    }
+    .mock small{color:var(--muted)}
+
+    /* SECTIONS */
+    section{padding:56px 0}
+    h2{font-size:30px; margin:0 0 22px}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{
+      background:rgba(255,255,255,.02);
+      border:1px solid var(--border); border-radius:14px; padding:18px;
+    }
+    .card h3{margin:8px 0 6px; font-size:18px}
+    .ok{color:var(--ok); font-weight:700}
+
+    /* PRICING */
+    .pricing{
+      background: linear-gradient(180deg, rgba(13,110,253,.08), transparent 60%);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+    }
+    .table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px}
+    .table th,.table td{padding:14px 16px; border:1px solid var(--border)}
+    .table th{background:rgba(255,255,255,.03); text-align:left}
+
+    /* FAQ */
+    details{background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:12px; padding:12px 14px}
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--border); padding:22px 0; color:var(--muted)}
+    .foot{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-wrap{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      h1{font-size:38px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-wrap">
+      <a class="logo" href="#top" aria-label="NexaFlow">
+        <!-- Inline SVG λογοτύπου με Nexa (σκούρο) + Flow (μπλε) -->
+        <svg viewBox="0 0 420 72" aria-hidden="true">
+          <text x="0" y="52" font-size="56" font-weight="800" fill="#0d223d" font-family="Inter,Segoe UI,Arial">Nexa</text>
+          <text x="142" y="52" font-size="56" font-weight="800" fill="#0d6efd" font-family="Inter,Segoe UI,Arial">Flow</text>
+        </svg>
+      </a>
+      <ul>
+        <li><a class="link" href="#benefits">Οφέλη</a></li>
+        <li><a class="link" href="#how">Πώς δουλεύει</a></li>
+        <li><a class="link" href="#demo">Demo</a></li>
+        <li><a class="link" href="#pricing">Τιμή</a></li>
+        <li><a class="link" href="#contact">Επικοινωνία</a></li>
+        <li><a class="btn" href="mailto:nexaflow.contact@gmail.com?subject=Demo%20NexaFlow&body=Γεια σας! Θέλω demo.">Κλείστε Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero container" id="top">
+    <div class="hero-wrap">
+      <div>
+        <h1>Έξυπνος Βοηθός για Κλινικές & Ιατρεία</h1>
+        <p class="lead">
+          Ο NexaFlow αυτοματοποιεί την επικοινωνία με ασθενείς, απαντά άμεσα,
+          εξοικονομεί χρόνο στο προσωπικό και αυξάνει τα ραντεβού – 24/7.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#pricing">Ξεκίνα τώρα</a>
+          <a class="btn-ghost" href="#demo">Δες Demo</a>
+        </div>
+      </div>
+      <div class="mock">
+        <small>Στιγμιότυπο διεπαφής / mock</small>
+      </div>
+    </div>
+  </header>
+
+  <!-- BENEFITS -->
+  <section class="container" id="benefits">
+    <h2>Οφέλη για την Κλινική σας</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>+ Άμεσα ραντεβού</h3>
+        <p>Ο ασθενής ολοκληρώνει κράτηση χωρίς αναμονή σε τηλέφωνο.</p>
+      </div>
+      <div class="card">
+        <h3>+ Εξοικονόμηση χρόνου</h3>
+        <p>Λιγότερα τηλεφωνήματα & επαναλαμβανόμενες ερωτήσεις για το προσωπικό.</p>
+      </div>
+      <div class="card">
+        <h3>+ 24/7 Εξυπηρέτηση</h3>
+        <p>Ο βοηθός απαντά μέρα/νύχτα με σταθερή ποιότητα εξυπηρέτησης.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="container" id="how">
+    <h2>Πώς λειτουργεί</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Ανάλυση</h3>
+        <p>Συλλέγουμε ώρες, υπηρεσίες, πολιτικές & ροές της κλινικής σας.</p>
+      </div>
+      <div class="card">
+        <h3>2. Παραμετροποίηση</h3>
+        <p>Στήνουμε τον βοηθό NexaFlow στα δικά σας δεδομένα & brand.</p>
+      </div>
+      <div class="card">
+        <h3>3. Ένταξη & Εκκίνηση</h3>
+        <p>Εγκατάσταση στο site σας και εκπαίδευση. Έτοιμο σε λίγες μέρες.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section class="container" id="demo">
+    <h2>Live Demo</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <!-- Αν η διεύθυνση του demo σου είναι άλλη, άλλαξέ την εδώ -->
+      <iframe
+        src="https://nexaflow-vercel-demo-x8dd.vercel.app"
+        title="NexaFlow Demo"
+        style="width:100%; height:640px; border:0; background:#0b1020">
+      </iframe>
+    </div>
+    <p class="muted" style="color:var(--muted); margin-top:8px">
+      Αν δεν εμφανίζεται, άνοιξε σε νέο παράθυρο:
+      <a href="https://nexaflow-vercel-demo-x8dd.vercel.app" target="_blank" rel="noopener">NexaFlow Demo</a>.
+    </p>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2>Τιμολόγηση</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Πακέτο</th>
+            <th>Περιγραφή</th>
+            <th>Τιμή</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Υλοποίηση</strong></td>
+            <td>Ανάλυση, παραμετροποίηση, εγκατάσταση & εκπαίδευση.</td>
+            <td><strong>2.000 €</strong> (1.000 € προκαταβολή + 1.000 € με την παράδοση)</td>
+          </tr>
+          <tr>
+            <td><strong>Μηνιαία Συνδρομή</strong></td>
+            <td>Φιλοξενία, ενημερώσεις, υποστήριξη & βελτιώσεις.</td>
+            <td><strong>420 € / μήνα</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cta-row" style="margin-top:16px">
+        <a class="btn" href="mailto:nexaflow.contact@gmail.com?subject=Εναρξη%20NexaFlow&body=Γεια σας! Θέλω να ξεκινήσουμε.">Ξεκίνα με NexaFlow</a>
+        <a class="btn-ghost" href="mailto:nexaflow.contact@gmail.com?subject=Ερωτήσεις%20για%20NexaFlow">Ρώτησέ μας</a>
+      </div>
+      <p style="color:var(--muted); margin-top:10px">
+        * Η πληρωμή υλοποίησης γίνεται σε 2 δόσεις. Η συνδρομή χρεώνεται αυτόματα κάθε μήνα στην ίδια ημερομηνία.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container">
+    <h2>Συχνές Ερωτήσεις</h2>
+    <details>
+      <summary>Μπορώ να αλλάξω απαντήσεις/κείμενα;</summary>
+      <p>Βεβαίως. Ο βοηθός είναι παραμετροποιήσιμος και μπορούμε να προσαρμόζουμε απαντήσεις, ώρες, υπηρεσίες κ.λπ.</p>
+    </details>
+    <details>
+      <summary>Σε πόσο χρόνο είναι έτοιμο;</summary>
+      <p>Συνήθως σε λίγες εργάσιμες μέρες από την παραλαβή υλικού (ώρες, υπηρεσίες, πολιτικές).</p>
+    </details>
+    <details>
+      <summary>Πώς γίνεται η πληρωμή;</summary>
+      <p>1.000€ προκαταβολή, 1.000€ με την παράδοση. Έπειτα 420€/μήνα με αυτόματη χρέωση.</p>
+    </details>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="container" id="contact">
+    <h2>Επικοινωνία</h2>
+    <div class="card">
+      <p>
+        Email: <a href="mailto:nexaflow.contact@gmail.com">nexaflow.contact@gmail.com</a><br>
+        Ωράριο: Δευτέρα – Παρασκευή, 09:00–18:00
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:nexaflow.contact@gmail.com?subject=Demo%20NexaFlow">Κλείστε Demo</a>
+        <a class="btn-ghost" href="#pricing">Δες Τιμές</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>© NexaFlow 2025 • All rights reserved</div>
+      <div>Brand colors: <span style="color:#0d223d">#0d223d</span> & <span style="color:#0d6efd">#0d6efd</span></div>
+    </div>
+  </footer>
+</body>
+</html>
